@@ -4,18 +4,35 @@ import pandas as pd
 # ١. ڕێکخستنی سەرەتایی پەڕە (فول سکرین و ئایکۆن)
 st.set_page_config(page_title="سیستەمی لەشجوانی من", page_icon="💪", layout="wide")
 
-# ٢. ستایلی CSS بۆ ڕووکارێکی زۆر جوان و گونجاندن لەگەڵ زمانی کوردی (RTL)
+# ٢. ستایلی CSS بۆ ڕووکارێکی زۆر جوان، فۆنتی ڕووداو، و گونجاندن لەگەڵ زمانی کوردی (RTL)
 st.markdown("""
     <style>
-    /* گۆڕینی ئاراستەی وێبپەیجەکە بۆ ڕاست-بۆ-چەپ بۆ زمانی کوردی */
-    .block-container {
-        direction: rtl;
-        text-align: right;
+    /* هێنانە ناوەوەی فۆنتی ڕووداو لە ئینتەرنێتەوە (گەڕانەوە بۆ فۆنتەکانی تر ئەگەر ئینتەرنێت نەبوو) */
+    @font-face {
+        font-family: 'RudawRegular';
+        src: url('https://cdn.rudaw.net/rudaw/fonts/RudawRegular.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
     }
     
-    /* فۆنت و ڕەنگی باکگراوند */
-    html, body, [class*="css"] {
-        font-family: 'Kurdish', 'Tahoma', 'Arial', sans-serif;
+    /* جێبەجێکردنی فۆنتەکە بەسەر تەواوی پەیجەکەدا و گۆڕینی ئاراستە بۆ لای ڕاست */
+    html, body, [class*="css"], [class*="st-"], .stMarkdown, .stTabs, div, p, h1, h2, h3, h4, h5, h6, span, label {
+        font-family: 'RudawRegular', 'Tahoma', 'Arial', sans-serif !important;
+        direction: rtl !important;
+        text-align: right !important;
+    }
+
+    /* دڵنیابوونەوە لەوەی بلۆکە سەرەکییەکان بەتەواوی لە لای ڕاستن */
+    .block-container {
+        direction: rtl !important;
+        text-align: right !important;
+    }
+
+    /* ڕێکخستنەوەی نووسینی ناو پێوەرەکان (Metrics) بۆ لای ڕاست */
+    div[data-testid="stMetricLabel"], div[data-testid="stMetricValue"], div[data-testid="stMetricDelta"] {
+        text-align: right !important;
+        width: 100%;
+        display: block;
     }
 
     /* دیزاینی تابەکان (بەشەکانی سەرەوە) */
@@ -26,6 +43,7 @@ st.markdown("""
         padding: 10px;
         border-radius: 12px;
         gap: 10px;
+        direction: rtl; /* دڵنیابوونەوە کە لیستەکەش لە ڕاستەوە بۆ چەپە */
     }
     .stTabs [data-baseweb="tab"] {
         font-size: 18px;
@@ -40,7 +58,7 @@ st.markdown("""
         color: white;
     }
     .stTabs [aria-selected="true"] {
-        background-color: #E50914 !important; /* ڕەنگێکی سووری جوان بۆ تابی دیاریکراو */
+        background-color: #E50914 !important; 
         color: white !important;
         box-shadow: 0px 4px 10px rgba(229, 9, 20, 0.5);
     }
@@ -50,9 +68,21 @@ st.markdown("""
         background: linear-gradient(135deg, #2b2b2b, #1a1a1a);
         padding: 20px;
         border-radius: 15px;
-        border-right: 4px solid #E50914;
+        border-left: 4px solid #E50914; /* لەبەر ئەوەی عەرەبییە هێڵەکە دەخەینە لای چەپ */
+        border-right: none;
         box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-        text-align: center;
+    }
+    
+    /* ڕێکخستنی Selectbox بۆ لای ڕاست */
+    .stSelectbox label {
+        text-align: right !important;
+        width: 100%;
+        display: block;
+    }
+    
+    /* ڕێکخستنی نووسینی ناو چوارچێوەی سەوز و شینەکان */
+    .stAlert {
+        text-align: right !important;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -68,12 +98,13 @@ tab_home, tab_schedule, tab_exercises = st.tabs([
 # ============== بەشی هۆم ==================
 # ==========================================
 with tab_home:
+    # لێرەدا ناوەڕاستکراوە چونکە ناونیشانی سەرەکییە (و جوانترە)
     st.markdown("<h1 style='text-align: center; color: #E50914;'>🌟 بەخێربێیت بۆ قاعەی تایبەتی خۆت</h1>", unsafe_allow_html=True)
     st.markdown("<h4 style='text-align: center; color: gray;'>ڕێگای تۆ بۆ تەندروستییەکی باشتر و جەستەیەکی بەهێزتر لێرەوە دەست پێدەکات!</h4>", unsafe_allow_html=True)
     
     st.write("---")
     
-    # کارتەکانی زانیاری
+    # کارتەکانی زانیاری - بەهۆی CSSـەکەی سەرەوە ئێستا هەمووی لەلای ڕاستەوە دەردەکەوێت
     col1, col2, col3 = st.columns(3)
     col1.metric("کۆی ڕۆژەکانی ڕاهێنان", "٥ ڕۆژ لە هەفتەدا", "بەردەوامە")
     col2.metric("کاتی تەرخانکراوی هەفتانە", "٥ کاتژمێر", "+٢٠٪ باشتر")
@@ -149,7 +180,6 @@ with tab_schedule:
 
     data = workout_data[selected_day]
 
-    # پیشاندانی بە شێوەیەکی زۆر جوانتر
     st.markdown(f"### 📌 بەرنامەی ڕۆژی: **{selected_day}**")
     
     c1, c2, c3, c4 = st.columns(4)
@@ -170,7 +200,6 @@ with tab_exercises:
     st.header("🏋️‍♂️ گەورەترین داتابەیسی یارییەکانی لەشجوانی (١٢٠ یاری ستاندارد)")
     st.write("لێرەدا دەتوانیت تەواوی یارییە ستانداردەکانی جیهان ببینی بەپێی بەشەکانی جەستە.")
     
-    # داتابەیسی 120 یاری
     all_exercises = {
         "سنگ (Chest)": [
             "Flat Barbell Bench Press (بێنج پرێس دەکە)", "Incline Barbell Bench Press (بێنج پرێس سەرەوە)", "Decline Barbell Bench Press (بێنج پرێس خوارەوە)",
@@ -228,13 +257,11 @@ with tab_exercises:
         ]
     }
 
-    # هەڵبژاردنی جۆری ماسولکە
     category = st.selectbox("👇 ئەو بەشەی جەستە هەڵبژێرە کە دەتەوێت یارییەکانی ببینی:", list(all_exercises.keys()))
     
     st.write("---")
     st.markdown(f"### 🔹 یارییەکانی تایبەت بە: **{category}** ({len(all_exercises[category])} یاری)")
     
-    # نیشاندانی یارییەکان بە شێوەی دوو ستوون بۆ ئەوەی جوانتر بێت
     ex_col1, ex_col2 = st.columns(2)
     
     half_point = len(all_exercises[category]) // 2
